@@ -7,6 +7,7 @@ organization](https://github.com/crossplane-contrib/) will list their repository
 ## Maintainers
 
 * Philipp Eckel <philipp.eckel@intive.com> ([philippeckel](https://github.com/philippeckel))
-* Johannes Kirchner <johannes.kirchner@intive.com> ([johannes-kirchner](https://github.com/johannes-kirchner)
+* Dominik Pildner <dominik.pildner@intive.com> ([DominikPildner](https://github.com/DominikPildner))
+* Thomas Armbruster <thomas.armbruster@intive.com> ([tarmbrusterintive](https://github.com/tarmbrusterintive))
 
 See [CODEOWNERS](./CODEOWNERS) for automatic PR assignment.
