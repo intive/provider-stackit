@@ -38,6 +38,11 @@ type UserInitParameters struct {
 	// STACKIT Project ID to which the instance is associated.
 	ProjectID *string `json:"projectId,omitempty" tf:"project_id,omitempty"`
 
+	// (Map of String) A map of arbitrary key/value pairs that will force recreation of the resource when they change, enabling resource rotation based on external conditions such as a rotating timestamp. Changing this forces a new resource to be created.
+	// A map of arbitrary key/value pairs that will force recreation of the resource when they change, enabling resource rotation based on external conditions such as a rotating timestamp. Changing this forces a new resource to be created.
+	// +mapType=granular
+	RotateWhenChanged map[string]*string `json:"rotateWhenChanged,omitempty" tf:"rotate_when_changed,omitempty"`
+
 	// (Boolean) If true, the user has writeaccess to the secrets engine.
 	// If true, the user has writeaccess to the secrets engine.
 	WriteEnabled *bool `json:"writeEnabled,omitempty" tf:"write_enabled,omitempty"`
@@ -59,6 +64,11 @@ type UserObservation struct {
 	// (String) STACKIT Project ID to which the instance is associated.
 	// STACKIT Project ID to which the instance is associated.
 	ProjectID *string `json:"projectId,omitempty" tf:"project_id,omitempty"`
+
+	// (Map of String) A map of arbitrary key/value pairs that will force recreation of the resource when they change, enabling resource rotation based on external conditions such as a rotating timestamp. Changing this forces a new resource to be created.
+	// A map of arbitrary key/value pairs that will force recreation of the resource when they change, enabling resource rotation based on external conditions such as a rotating timestamp. Changing this forces a new resource to be created.
+	// +mapType=granular
+	RotateWhenChanged map[string]*string `json:"rotateWhenChanged,omitempty" tf:"rotate_when_changed,omitempty"`
 
 	// (String) The user's ID.
 	// The user's ID.
@@ -100,6 +110,12 @@ type UserParameters struct {
 	// +kubebuilder:validation:Optional
 	ProjectID *string `json:"projectId,omitempty" tf:"project_id,omitempty"`
 
+	// (Map of String) A map of arbitrary key/value pairs that will force recreation of the resource when they change, enabling resource rotation based on external conditions such as a rotating timestamp. Changing this forces a new resource to be created.
+	// A map of arbitrary key/value pairs that will force recreation of the resource when they change, enabling resource rotation based on external conditions such as a rotating timestamp. Changing this forces a new resource to be created.
+	// +kubebuilder:validation:Optional
+	// +mapType=granular
+	RotateWhenChanged map[string]*string `json:"rotateWhenChanged,omitempty" tf:"rotate_when_changed,omitempty"`
+
 	// (Boolean) If true, the user has writeaccess to the secrets engine.
 	// If true, the user has writeaccess to the secrets engine.
 	// +kubebuilder:validation:Optional
@@ -133,7 +149,7 @@ type UserStatus struct {
 // +kubebuilder:subresource:status
 // +kubebuilder:storageversion
 
-// User is the Schema for the Users API. Secrets Manager user resource schema. Must have a region specified in the provider configuration.
+// User is the Schema for the Users API. Secrets Manager user resource schema. Must have a region specified in the provider configuration. This service is only available when the provider is configured with default_region = "eu01".
 // +kubebuilder:printcolumn:name="SYNCED",type="string",JSONPath=".status.conditions[?(@.type=='Synced')].status"
 // +kubebuilder:printcolumn:name="READY",type="string",JSONPath=".status.conditions[?(@.type=='Ready')].status"
 // +kubebuilder:printcolumn:name="EXTERNAL-NAME",type="string",JSONPath=".metadata.annotations.crossplane\\.io/external-name"

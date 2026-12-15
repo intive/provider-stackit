@@ -24,6 +24,6 @@ spec:
     projectId: xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx
     replicas: 1
     storage:
-      class: class
+      class: premium-perf2-mongodb
       size: 10
     version: "7.0"

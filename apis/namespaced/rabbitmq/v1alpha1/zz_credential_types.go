@@ -33,6 +33,15 @@ type CredentialInitParameters struct {
 	// (String) STACKIT Project ID to which the instance is associated.
 	// STACKIT Project ID to which the instance is associated.
 	ProjectID *string `json:"projectId,omitempty" tf:"project_id,omitempty"`
+
+	// (String) The resource region. If not defined, the provider region is used.
+	// The resource region. If not defined, the provider region is used.
+	Region *string `json:"region,omitempty" tf:"region,omitempty"`
+
+	// (Map of String) A map of arbitrary key/value pairs that will force recreation of the resource when they change, enabling resource rotation based on external conditions such as a rotating timestamp. Changing this forces a new resource to be created.
+	// A map of arbitrary key/value pairs that will force recreation of the resource when they change, enabling resource rotation based on external conditions such as a rotating timestamp. Changing this forces a new resource to be created.
+	// +mapType=granular
+	RotateWhenChanged map[string]*string `json:"rotateWhenChanged,omitempty" tf:"rotate_when_changed,omitempty"`
 }
 
 type CredentialObservation struct {
@@ -53,7 +62,7 @@ type CredentialObservation struct {
 	// (List of String)
 	Hosts []*string `json:"hosts,omitempty" tf:"hosts,omitempty"`
 
-	// It is structured as "project_id,instance_id,credential_id".
+	// It is structured as "project_id,region,instance_id,credential_id".
 	ID *string `json:"id,omitempty" tf:"id,omitempty"`
 
 	// (String) ID of the RabbitMQ instance.
@@ -69,6 +78,15 @@ type CredentialObservation struct {
 	// (String) STACKIT Project ID to which the instance is associated.
 	// STACKIT Project ID to which the instance is associated.
 	ProjectID *string `json:"projectId,omitempty" tf:"project_id,omitempty"`
+
+	// (String) The resource region. If not defined, the provider region is used.
+	// The resource region. If not defined, the provider region is used.
+	Region *string `json:"region,omitempty" tf:"region,omitempty"`
+
+	// (Map of String) A map of arbitrary key/value pairs that will force recreation of the resource when they change, enabling resource rotation based on external conditions such as a rotating timestamp. Changing this forces a new resource to be created.
+	// A map of arbitrary key/value pairs that will force recreation of the resource when they change, enabling resource rotation based on external conditions such as a rotating timestamp. Changing this forces a new resource to be created.
+	// +mapType=granular
+	RotateWhenChanged map[string]*string `json:"rotateWhenChanged,omitempty" tf:"rotate_when_changed,omitempty"`
 
 	// (List of String)
 	Uris []*string `json:"uris,omitempty" tf:"uris,omitempty"`
@@ -98,6 +116,17 @@ type CredentialParameters struct {
 	// STACKIT Project ID to which the instance is associated.
 	// +kubebuilder:validation:Optional
 	ProjectID *string `json:"projectId,omitempty" tf:"project_id,omitempty"`
+
+	// (String) The resource region. If not defined, the provider region is used.
+	// The resource region. If not defined, the provider region is used.
+	// +kubebuilder:validation:Optional
+	Region *string `json:"region,omitempty" tf:"region,omitempty"`
+
+	// (Map of String) A map of arbitrary key/value pairs that will force recreation of the resource when they change, enabling resource rotation based on external conditions such as a rotating timestamp. Changing this forces a new resource to be created.
+	// A map of arbitrary key/value pairs that will force recreation of the resource when they change, enabling resource rotation based on external conditions such as a rotating timestamp. Changing this forces a new resource to be created.
+	// +kubebuilder:validation:Optional
+	// +mapType=granular
+	RotateWhenChanged map[string]*string `json:"rotateWhenChanged,omitempty" tf:"rotate_when_changed,omitempty"`
 }
 
 // CredentialSpec defines the desired state of Credential

@@ -13,6 +13,79 @@ import (
 	v1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
 )
 
+type ConnectionInfoInitParameters struct {
+}
+
+type ConnectionInfoObservation struct {
+
+	// (Attributes) The DNS name and port in the instance overview. (see below for nested schema)
+	Write *WriteObservation `json:"write,omitempty" tf:"write,omitempty"`
+}
+
+type ConnectionInfoParameters struct {
+}
+
+type EncryptionInitParameters struct {
+
+	// KMS to use for the encryption.
+	// The ID of the Key within the STACKIT-KMS to use for the encryption.
+	KekKeyID *string `json:"kekKeyId,omitempty" tf:"kek_key_id,omitempty"`
+
+	// KMS to use for the encryption.
+	// Version of the key within the STACKIT-KMS to use for the encryption.
+	KekKeyVersion *string `json:"kekKeyVersion,omitempty" tf:"kek_key_version,omitempty"`
+
+	// KMS.
+	// The ID of the keyring where the key is located within the STACKTI-KMS.
+	KekKeyringID *string `json:"kekKeyringId,omitempty" tf:"kek_keyring_id,omitempty"`
+
+	// Account linked to the Key within the STACKIT-KMS.
+	// Service-Account linked to the Key within the STACKIT-KMS.
+	ServiceAccount *string `json:"serviceAccount,omitempty" tf:"service_account,omitempty"`
+}
+
+type EncryptionObservation struct {
+
+	// KMS to use for the encryption.
+	// The ID of the Key within the STACKIT-KMS to use for the encryption.
+	KekKeyID *string `json:"kekKeyId,omitempty" tf:"kek_key_id,omitempty"`
+
+	// KMS to use for the encryption.
+	// Version of the key within the STACKIT-KMS to use for the encryption.
+	KekKeyVersion *string `json:"kekKeyVersion,omitempty" tf:"kek_key_version,omitempty"`
+
+	// KMS.
+	// The ID of the keyring where the key is located within the STACKTI-KMS.
+	KekKeyringID *string `json:"kekKeyringId,omitempty" tf:"kek_keyring_id,omitempty"`
+
+	// Account linked to the Key within the STACKIT-KMS.
+	// Service-Account linked to the Key within the STACKIT-KMS.
+	ServiceAccount *string `json:"serviceAccount,omitempty" tf:"service_account,omitempty"`
+}
+
+type EncryptionParameters struct {
+
+	// KMS to use for the encryption.
+	// The ID of the Key within the STACKIT-KMS to use for the encryption.
+	// +kubebuilder:validation:Optional
+	KekKeyID *string `json:"kekKeyId" tf:"kek_key_id,omitempty"`
+
+	// KMS to use for the encryption.
+	// Version of the key within the STACKIT-KMS to use for the encryption.
+	// +kubebuilder:validation:Optional
+	KekKeyVersion *string `json:"kekKeyVersion" tf:"kek_key_version,omitempty"`
+
+	// KMS.
+	// The ID of the keyring where the key is located within the STACKTI-KMS.
+	// +kubebuilder:validation:Optional
+	KekKeyringID *string `json:"kekKeyringId" tf:"kek_keyring_id,omitempty"`
+
+	// Account linked to the Key within the STACKIT-KMS.
+	// Service-Account linked to the Key within the STACKIT-KMS.
+	// +kubebuilder:validation:Optional
+	ServiceAccount *string `json:"serviceAccount" tf:"service_account,omitempty"`
+}
+
 type FlavorInitParameters struct {
 
 	// (Number)
@@ -33,6 +106,9 @@ type FlavorObservation struct {
 	// It is structured as "project_id,region,instance_id".
 	ID *string `json:"id,omitempty" tf:"id,omitempty"`
 
+	// (String)
+	NodeType *string `json:"nodeType,omitempty" tf:"node_type,omitempty"`
+
 	// (Number)
 	RAM *float64 `json:"ram,omitempty" tf:"ram,omitempty"`
 }
@@ -50,7 +126,7 @@ type FlavorParameters struct {
 
 type InstanceInitParameters struct {
 
-	// (List of String) The Access Control List (ACL) for the PostgresFlex instance.
+	// (List of String, Deprecated) The Access Control List (ACL) for the PostgresFlex instance.
 	// The Access Control List (ACL) for the PostgresFlex instance.
 	ACL []*string `json:"acl,omitempty" tf:"acl,omitempty"`
 
@@ -59,11 +135,21 @@ type InstanceInitParameters struct {
 	BackupSchedule *string `json:"backupSchedule,omitempty" tf:"backup_schedule,omitempty"`
 
 	// (Attributes) (see below for nested schema)
+	Encryption *EncryptionInitParameters `json:"encryption,omitempty" tf:"encryption,omitempty"`
+
+	// (Attributes, Deprecated) (see below for nested schema)
 	Flavor *FlavorInitParameters `json:"flavor,omitempty" tf:"flavor,omitempty"`
+
+	// (String) The flavor ID of the PostgreSQL Flex instance. Can only be set when flavor and replicas are not set. You can list available flavors using the datasource stackit_postgresflex_flavors
+	// The flavor ID of the PostgreSQL Flex instance. Can only be set when `flavor` and `replicas` are not set. You can list available flavors using the datasource `stackit_postgresflex_flavors`
+	FlavorID *string `json:"flavorId,omitempty" tf:"flavor_id,omitempty"`
 
 	// (String) Instance name.
 	// Instance name.
 	Name *string `json:"name,omitempty" tf:"name,omitempty"`
+
+	// (Attributes) The network configuration of the instance. Will be required after February 2027. Set a value to prevent breaking changes. (see below for nested schema)
+	Network *NetworkInitParameters `json:"network,omitempty" tf:"network,omitempty"`
 
 	// (String) STACKIT project ID to which the instance is associated.
 	// STACKIT project ID to which the instance is associated.
@@ -73,9 +159,13 @@ type InstanceInitParameters struct {
 	// The resource region. If not defined, the provider region is used.
 	Region *string `json:"region,omitempty" tf:"region,omitempty"`
 
-	// (Number) How many replicas the instance should have. Valid values are 1 for single mode or 3 for replication.
-	// How many replicas the instance should have. Valid values are 1 for single mode or 3 for replication.
+	// (Number, Deprecated) How many replicas the instance should have. Valid values are 1 for single mode or 3 for replication. Can only be set together with flavor
+	// How many replicas the instance should have. Valid values are 1 for single mode or 3 for replication. Can only be set together with `flavor`
 	Replicas *float64 `json:"replicas,omitempty" tf:"replicas,omitempty"`
+
+	// (Number) How long backups are retained. The value can only be between 32 and 90 days. Will be required after February 2027. Set a value to prevent breaking changes.
+	// How long backups are retained. The value can only be between 32 and 90 days. Will be required after February 2027. Set a value to prevent breaking changes.
+	RetentionDays *float64 `json:"retentionDays,omitempty" tf:"retention_days,omitempty"`
 
 	// (Attributes) (see below for nested schema)
 	Storage *StorageInitParameters `json:"storage,omitempty" tf:"storage,omitempty"`
@@ -86,7 +176,7 @@ type InstanceInitParameters struct {
 
 type InstanceObservation struct {
 
-	// (List of String) The Access Control List (ACL) for the PostgresFlex instance.
+	// (List of String, Deprecated) The Access Control List (ACL) for the PostgresFlex instance.
 	// The Access Control List (ACL) for the PostgresFlex instance.
 	ACL []*string `json:"acl,omitempty" tf:"acl,omitempty"`
 
@@ -94,8 +184,18 @@ type InstanceObservation struct {
 	// The schedule for on what time and how often the database backup will be created. Must be a valid cron expression using numeric minute and hour values, e.g: '0 2 * * *'.
 	BackupSchedule *string `json:"backupSchedule,omitempty" tf:"backup_schedule,omitempty"`
 
+	// (Attributes) The connection info for the PostgresFlex instance. (see below for nested schema)
+	ConnectionInfo *ConnectionInfoObservation `json:"connectionInfo,omitempty" tf:"connection_info,omitempty"`
+
 	// (Attributes) (see below for nested schema)
+	Encryption *EncryptionObservation `json:"encryption,omitempty" tf:"encryption,omitempty"`
+
+	// (Attributes, Deprecated) (see below for nested schema)
 	Flavor *FlavorObservation `json:"flavor,omitempty" tf:"flavor,omitempty"`
+
+	// (String) The flavor ID of the PostgreSQL Flex instance. Can only be set when flavor and replicas are not set. You can list available flavors using the datasource stackit_postgresflex_flavors
+	// The flavor ID of the PostgreSQL Flex instance. Can only be set when `flavor` and `replicas` are not set. You can list available flavors using the datasource `stackit_postgresflex_flavors`
+	FlavorID *string `json:"flavorId,omitempty" tf:"flavor_id,omitempty"`
 
 	// It is structured as "project_id,region,instance_id".
 	ID *string `json:"id,omitempty" tf:"id,omitempty"`
@@ -108,6 +208,9 @@ type InstanceObservation struct {
 	// Instance name.
 	Name *string `json:"name,omitempty" tf:"name,omitempty"`
 
+	// (Attributes) The network configuration of the instance. Will be required after February 2027. Set a value to prevent breaking changes. (see below for nested schema)
+	Network *NetworkObservation `json:"network,omitempty" tf:"network,omitempty"`
+
 	// (String) STACKIT project ID to which the instance is associated.
 	// STACKIT project ID to which the instance is associated.
 	ProjectID *string `json:"projectId,omitempty" tf:"project_id,omitempty"`
@@ -116,9 +219,13 @@ type InstanceObservation struct {
 	// The resource region. If not defined, the provider region is used.
 	Region *string `json:"region,omitempty" tf:"region,omitempty"`
 
-	// (Number) How many replicas the instance should have. Valid values are 1 for single mode or 3 for replication.
-	// How many replicas the instance should have. Valid values are 1 for single mode or 3 for replication.
+	// (Number, Deprecated) How many replicas the instance should have. Valid values are 1 for single mode or 3 for replication. Can only be set together with flavor
+	// How many replicas the instance should have. Valid values are 1 for single mode or 3 for replication. Can only be set together with `flavor`
 	Replicas *float64 `json:"replicas,omitempty" tf:"replicas,omitempty"`
+
+	// (Number) How long backups are retained. The value can only be between 32 and 90 days. Will be required after February 2027. Set a value to prevent breaking changes.
+	// How long backups are retained. The value can only be between 32 and 90 days. Will be required after February 2027. Set a value to prevent breaking changes.
+	RetentionDays *float64 `json:"retentionDays,omitempty" tf:"retention_days,omitempty"`
 
 	// (Attributes) (see below for nested schema)
 	Storage *StorageObservation `json:"storage,omitempty" tf:"storage,omitempty"`
@@ -129,7 +236,7 @@ type InstanceObservation struct {
 
 type InstanceParameters struct {
 
-	// (List of String) The Access Control List (ACL) for the PostgresFlex instance.
+	// (List of String, Deprecated) The Access Control List (ACL) for the PostgresFlex instance.
 	// The Access Control List (ACL) for the PostgresFlex instance.
 	// +kubebuilder:validation:Optional
 	ACL []*string `json:"acl,omitempty" tf:"acl,omitempty"`
@@ -141,12 +248,25 @@ type InstanceParameters struct {
 
 	// (Attributes) (see below for nested schema)
 	// +kubebuilder:validation:Optional
+	Encryption *EncryptionParameters `json:"encryption,omitempty" tf:"encryption,omitempty"`
+
+	// (Attributes, Deprecated) (see below for nested schema)
+	// +kubebuilder:validation:Optional
 	Flavor *FlavorParameters `json:"flavor,omitempty" tf:"flavor,omitempty"`
+
+	// (String) The flavor ID of the PostgreSQL Flex instance. Can only be set when flavor and replicas are not set. You can list available flavors using the datasource stackit_postgresflex_flavors
+	// The flavor ID of the PostgreSQL Flex instance. Can only be set when `flavor` and `replicas` are not set. You can list available flavors using the datasource `stackit_postgresflex_flavors`
+	// +kubebuilder:validation:Optional
+	FlavorID *string `json:"flavorId,omitempty" tf:"flavor_id,omitempty"`
 
 	// (String) Instance name.
 	// Instance name.
 	// +kubebuilder:validation:Optional
 	Name *string `json:"name,omitempty" tf:"name,omitempty"`
+
+	// (Attributes) The network configuration of the instance. Will be required after February 2027. Set a value to prevent breaking changes. (see below for nested schema)
+	// +kubebuilder:validation:Optional
+	Network *NetworkParameters `json:"network,omitempty" tf:"network,omitempty"`
 
 	// (String) STACKIT project ID to which the instance is associated.
 	// STACKIT project ID to which the instance is associated.
@@ -158,10 +278,15 @@ type InstanceParameters struct {
 	// +kubebuilder:validation:Optional
 	Region *string `json:"region,omitempty" tf:"region,omitempty"`
 
-	// (Number) How many replicas the instance should have. Valid values are 1 for single mode or 3 for replication.
-	// How many replicas the instance should have. Valid values are 1 for single mode or 3 for replication.
+	// (Number, Deprecated) How many replicas the instance should have. Valid values are 1 for single mode or 3 for replication. Can only be set together with flavor
+	// How many replicas the instance should have. Valid values are 1 for single mode or 3 for replication. Can only be set together with `flavor`
 	// +kubebuilder:validation:Optional
 	Replicas *float64 `json:"replicas,omitempty" tf:"replicas,omitempty"`
+
+	// (Number) How long backups are retained. The value can only be between 32 and 90 days. Will be required after February 2027. Set a value to prevent breaking changes.
+	// How long backups are retained. The value can only be between 32 and 90 days. Will be required after February 2027. Set a value to prevent breaking changes.
+	// +kubebuilder:validation:Optional
+	RetentionDays *float64 `json:"retentionDays,omitempty" tf:"retention_days,omitempty"`
 
 	// (Attributes) (see below for nested schema)
 	// +kubebuilder:validation:Optional
@@ -172,9 +297,54 @@ type InstanceParameters struct {
 	Version *string `json:"version,omitempty" tf:"version,omitempty"`
 }
 
-type StorageInitParameters struct {
+type NetworkInitParameters struct {
+
+	// (List of String, Deprecated) The Access Control List (ACL) for the PostgresFlex instance.
+	// The Access Control List (ACL) for the PostgresFlex instance.
+	ACL []*string `json:"acl,omitempty" tf:"acl,omitempty"`
+
+	// (String) The network access scope of the instance. This feature is in private preview. Supplying this object is only permitted for enabled accounts. If your account does not have access, the request will be rejected. Possible values are: PUBLIC, SNA.
+	// The network access scope of the instance. This feature is in private preview. Supplying this object is only permitted for enabled accounts. If your account does not have access, the request will be rejected. Possible values are: `PUBLIC`, `SNA`.
+	AccessScope *string `json:"accessScope,omitempty" tf:"access_scope,omitempty"`
+}
+
+type NetworkObservation struct {
+
+	// (List of String, Deprecated) The Access Control List (ACL) for the PostgresFlex instance.
+	// The Access Control List (ACL) for the PostgresFlex instance.
+	ACL []*string `json:"acl,omitempty" tf:"acl,omitempty"`
+
+	// (String) The network access scope of the instance. This feature is in private preview. Supplying this object is only permitted for enabled accounts. If your account does not have access, the request will be rejected. Possible values are: PUBLIC, SNA.
+	// The network access scope of the instance. This feature is in private preview. Supplying this object is only permitted for enabled accounts. If your account does not have access, the request will be rejected. Possible values are: `PUBLIC`, `SNA`.
+	AccessScope *string `json:"accessScope,omitempty" tf:"access_scope,omitempty"`
 
 	// (String)
+	InstanceAddress *string `json:"instanceAddress,omitempty" tf:"instance_address,omitempty"`
+
+	// (String)
+	RouterAddress *string `json:"routerAddress,omitempty" tf:"router_address,omitempty"`
+}
+
+type NetworkParameters struct {
+
+	// (List of String, Deprecated) The Access Control List (ACL) for the PostgresFlex instance.
+	// The Access Control List (ACL) for the PostgresFlex instance.
+	// +kubebuilder:validation:Optional
+	ACL []*string `json:"acl,omitempty" tf:"acl,omitempty"`
+
+	// (String) The network access scope of the instance. This feature is in private preview. Supplying this object is only permitted for enabled accounts. If your account does not have access, the request will be rejected. Possible values are: PUBLIC, SNA.
+	// The network access scope of the instance. This feature is in private preview. Supplying this object is only permitted for enabled accounts. If your account does not have access, the request will be rejected. Possible values are: `PUBLIC`, `SNA`.
+	// +kubebuilder:validation:Optional
+	AccessScope *string `json:"accessScope,omitempty" tf:"access_scope,omitempty"`
+}
+
+type StorageInitParameters struct {
+
+	// (String) The storage class. You can list available storage classes using the STACKIT CLI:
+	// The storage class. You can list available storage classes using the [STACKIT CLI](https://github.com/stackitcloud/stackit-cli):
+	// ```bash
+	// stackit postgresflex flavor describe FLAVOR_ID
+	// ```
 	Class *string `json:"class,omitempty" tf:"class,omitempty"`
 
 	// (Number)
@@ -183,7 +353,11 @@ type StorageInitParameters struct {
 
 type StorageObservation struct {
 
-	// (String)
+	// (String) The storage class. You can list available storage classes using the STACKIT CLI:
+	// The storage class. You can list available storage classes using the [STACKIT CLI](https://github.com/stackitcloud/stackit-cli):
+	// ```bash
+	// stackit postgresflex flavor describe FLAVOR_ID
+	// ```
 	Class *string `json:"class,omitempty" tf:"class,omitempty"`
 
 	// (Number)
@@ -192,13 +366,34 @@ type StorageObservation struct {
 
 type StorageParameters struct {
 
-	// (String)
+	// (String) The storage class. You can list available storage classes using the STACKIT CLI:
+	// The storage class. You can list available storage classes using the [STACKIT CLI](https://github.com/stackitcloud/stackit-cli):
+	// ```bash
+	// stackit postgresflex flavor describe FLAVOR_ID
+	// ```
 	// +kubebuilder:validation:Optional
 	Class *string `json:"class" tf:"class,omitempty"`
 
 	// (Number)
 	// +kubebuilder:validation:Optional
 	Size *float64 `json:"size" tf:"size,omitempty"`
+}
+
+type WriteInitParameters struct {
+}
+
+type WriteObservation struct {
+
+	// (String) The host of the instance.
+	// The host of the instance.
+	Host *string `json:"host,omitempty" tf:"host,omitempty"`
+
+	// (Number) The port of the instance.
+	// The port of the instance.
+	Port *float64 `json:"port,omitempty" tf:"port,omitempty"`
+}
+
+type WriteParameters struct {
 }
 
 // InstanceSpec defines the desired state of Instance
@@ -237,12 +432,9 @@ type InstanceStatus struct {
 type Instance struct {
 	metav1.TypeMeta   `json:",inline"`
 	metav1.ObjectMeta `json:"metadata,omitempty"`
-	// +kubebuilder:validation:XValidation:rule="!('*' in self.managementPolicies || 'Create' in self.managementPolicies || 'Update' in self.managementPolicies) || has(self.forProvider.acl) || (has(self.initProvider) && has(self.initProvider.acl))",message="spec.forProvider.acl is a required parameter"
 	// +kubebuilder:validation:XValidation:rule="!('*' in self.managementPolicies || 'Create' in self.managementPolicies || 'Update' in self.managementPolicies) || has(self.forProvider.backupSchedule) || (has(self.initProvider) && has(self.initProvider.backupSchedule))",message="spec.forProvider.backupSchedule is a required parameter"
-	// +kubebuilder:validation:XValidation:rule="!('*' in self.managementPolicies || 'Create' in self.managementPolicies || 'Update' in self.managementPolicies) || has(self.forProvider.flavor) || (has(self.initProvider) && has(self.initProvider.flavor))",message="spec.forProvider.flavor is a required parameter"
 	// +kubebuilder:validation:XValidation:rule="!('*' in self.managementPolicies || 'Create' in self.managementPolicies || 'Update' in self.managementPolicies) || has(self.forProvider.name) || (has(self.initProvider) && has(self.initProvider.name))",message="spec.forProvider.name is a required parameter"
 	// +kubebuilder:validation:XValidation:rule="!('*' in self.managementPolicies || 'Create' in self.managementPolicies || 'Update' in self.managementPolicies) || has(self.forProvider.projectId) || (has(self.initProvider) && has(self.initProvider.projectId))",message="spec.forProvider.projectId is a required parameter"
-	// +kubebuilder:validation:XValidation:rule="!('*' in self.managementPolicies || 'Create' in self.managementPolicies || 'Update' in self.managementPolicies) || has(self.forProvider.replicas) || (has(self.initProvider) && has(self.initProvider.replicas))",message="spec.forProvider.replicas is a required parameter"
 	// +kubebuilder:validation:XValidation:rule="!('*' in self.managementPolicies || 'Create' in self.managementPolicies || 'Update' in self.managementPolicies) || has(self.forProvider.storage) || (has(self.initProvider) && has(self.initProvider.storage))",message="spec.forProvider.storage is a required parameter"
 	// +kubebuilder:validation:XValidation:rule="!('*' in self.managementPolicies || 'Create' in self.managementPolicies || 'Update' in self.managementPolicies) || has(self.forProvider.version) || (has(self.initProvider) && has(self.initProvider.version))",message="spec.forProvider.version is a required parameter"
 	Spec   InstanceSpec   `json:"spec"`

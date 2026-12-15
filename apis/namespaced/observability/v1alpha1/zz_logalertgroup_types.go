@@ -215,7 +215,7 @@ type LogalertgroupStatus struct {
 // +kubebuilder:subresource:status
 // +kubebuilder:storageversion
 
-// Logalertgroup is the Schema for the Logalertgroups API. Observability log alert group resource schema. Used to create alerts based on logs (Loki). Must have a region specified in the provider configuration.
+// Logalertgroup is the Schema for the Logalertgroups API. Observability log alert group resource schema. Used to create alerts based on logs (Loki). Must have a region specified in the provider configuration. This service is only available when the provider is configured with default_region = "eu01".
 // +kubebuilder:printcolumn:name="SYNCED",type="string",JSONPath=".status.conditions[?(@.type=='Synced')].status"
 // +kubebuilder:printcolumn:name="READY",type="string",JSONPath=".status.conditions[?(@.type=='Ready')].status"
 // +kubebuilder:printcolumn:name="EXTERNAL-NAME",type="string",JSONPath=".metadata.annotations.crossplane\\.io/external-name"

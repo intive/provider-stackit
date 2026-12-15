@@ -9,7 +9,6 @@ metadata:
 spec:
   forProvider:
     acls:
-    - XXX.XXX.XXX.X/XX
-    - XX.XXX.XX.X/XX
+    - 192.0.2.0/24
     name: example-instance
     projectId: xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx

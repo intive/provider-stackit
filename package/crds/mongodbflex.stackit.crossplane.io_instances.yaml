@@ -151,7 +151,12 @@ spec:
                     description: (Attributes) (see below for nested schema)
                     properties:
                       class:
-                        description: (String)
+                        description: |-
+                          (String) The storage class. You can list available storage classes using the STACKIT CLI:
+                          The storage class. You can list available storage classes using the [STACKIT CLI](https://github.com/stackitcloud/stackit-cli):
+                          ```bash
+                          stackit mongodbflex options --storages --flavor-id FLAVOR_ID
+                          ```
                         type: string
                       size:
                         description: (Number)
@@ -252,7 +257,12 @@ spec:
                     description: (Attributes) (see below for nested schema)
                     properties:
                       class:
-                        description: (String)
+                        description: |-
+                          (String) The storage class. You can list available storage classes using the STACKIT CLI:
+                          The storage class. You can list available storage classes using the [STACKIT CLI](https://github.com/stackitcloud/stackit-cli):
+                          ```bash
+                          stackit mongodbflex options --storages --flavor-id FLAVOR_ID
+                          ```
                         type: string
                       size:
                         description: (Number)
@@ -482,7 +492,12 @@ spec:
                     description: (Attributes) (see below for nested schema)
                     properties:
                       class:
-                        description: (String)
+                        description: |-
+                          (String) The storage class. You can list available storage classes using the STACKIT CLI:
+                          The storage class. You can list available storage classes using the [STACKIT CLI](https://github.com/stackitcloud/stackit-cli):
+                          ```bash
+                          stackit mongodbflex options --storages --flavor-id FLAVOR_ID
+                          ```
                         type: string
                       size:
                         description: (Number)
