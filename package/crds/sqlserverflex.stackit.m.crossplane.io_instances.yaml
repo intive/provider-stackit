@@ -61,18 +61,43 @@ spec:
                 properties:
                   acl:
                     description: |-
-                      (List of String) The Access Control List (ACL) for the SQLServer Flex instance.
+                      (List of String, Deprecated) The Access Control List (ACL) for the SQLServer Flex instance.
                       The Access Control List (ACL) for the SQLServer Flex instance.
                     items:
                       type: string
                     type: array
                   backupSchedule:
                     description: |-
-                      (String) The backup schedule. Should follow the cron scheduling system format (e.g. "0 0 * * *")
-                      The backup schedule. Should follow the cron scheduling system format (e.g. "0 0 * * *")
+                      (String) The backup schedule. Should follow the cron scheduling system format (e.g. "0 0 * * *") Will be required in the future. Set a value to prevent breaking changes.
+                      The backup schedule. Should follow the cron scheduling system format (e.g. "0 0 * * *") Will be required in the future. Set a value to prevent breaking changes.
                     type: string
+                  encryption:
+                    description: (Attributes) Parameter to define which key to use
+                      for storage encryption. (see below for nested schema)
+                    properties:
+                      kekKeyId:
+                        description: |-
+                          KMS to use for the encryption.
+                          UUID of the key within the STACKIT-KMS to use for the encryption.
+                        type: string
+                      kekKeyVersion:
+                        description: |-
+                          KMS to use for the encryption.
+                          Version of the key within the STACKIT-KMS to use for the encryption.
+                        type: string
+                      kekKeyringId:
+                        description: |-
+                          KMS.
+                          UUID of the keyring where the key is located within the STACKTI-KMS.
+                        type: string
+                      serviceAccount:
+                        description: |-
+                          Account linked to the Key within the STACKIT-KMS.
+                          Service-Account linked to the Key within the STACKIT-KMS.
+                        type: string
+                    type: object
                   flavor:
-                    description: (Attributes) (see below for nested schema)
+                    description: (Attributes, Deprecated) (see below for nested schema)
                     properties:
                       cpu:
                         description: (Number)
@@ -81,16 +106,42 @@ spec:
                         description: (Number)
                         type: number
                     type: object
+                  flavorId:
+                    description: |-
+                      (String) The flavor ID of the SQLServer Flex instance. Can only be set when flavor and replicas are not set. You can list available flavors using the datasource stackit_sqlserverflex_flavors.
+                      The flavor ID of the SQLServer Flex instance. Can only be set when `flavor` and `replicas` are not set. You can list available flavors using the datasource `stackit_sqlserverflex_flavors`.
+                    type: string
                   name:
                     description: |-
                       (String) Instance name.
                       Instance name.
                     type: string
+                  network:
+                    description: (Attributes) The network configuration of the instance.
+                      Will be required in the future. Set a value to prevent breaking
+                      changes. (see below for nested schema)
+                    properties:
+                      accessScope:
+                        description: |-
+                          (String) The network access scope of the instance. This feature is in private preview. Supplying this object is only permitted for enabled accounts. If your account does not have access, the request will be rejected. Possible values are: PUBLIC, SNA.
+                          The network access scope of the instance. This feature is in private preview. Supplying this object is only permitted for enabled accounts. If your account does not have access, the request will be rejected. Possible values are: `PUBLIC`, `SNA`.
+                        type: string
+                      acl:
+                        description: |-
+                          (List of String, Deprecated) The Access Control List (ACL) for the SQLServer Flex instance.
+                          List of IPV4 cidr.
+                        items:
+                          type: string
+                        type: array
+                    type: object
                   options:
-                    description: (Attributes) (see below for nested schema)
+                    description: (Attributes, Deprecated) (see below for nested schema)
                     properties:
                       retentionDays:
-                        description: (Number)
+                        description: (Number) The days (30 to 90) for how long the
+                          backup files should be stored before cleaned up. Will be
+                          required in the future. Set a value to prevent breaking
+                          changes.
                         type: number
                     type: object
                   projectId:
@@ -103,18 +154,32 @@ spec:
                       (String) The resource region. If not defined, the provider region is used.
                       The resource region. If not defined, the provider region is used.
                     type: string
+                  retentionDays:
+                    description: |-
+                      (Number) The days (30 to 90) for how long the backup files should be stored before cleaned up. Will be required in the future. Set a value to prevent breaking changes.
+                      The days (30 to 90) for how long the backup files should be stored before cleaned up. Will be required in the future. Set a value to prevent breaking changes.
+                    type: number
                   storage:
-                    description: (Attributes) (see below for nested schema)
+                    description: (Attributes) The object containing information about
+                      the storage size and class. Will be required in the future.
+                      Set a value to prevent breaking changes. (see below for nested
+                      schema)
                     properties:
                       class:
-                        description: (String)
+                        description: |-
+                          (String) The storage class. You can list available storage classes for a the according flavors using the datasource stackit_sqlserverflex_flavors. Will be required in the future. Set a value to prevent breaking changes.
+                          The storage class. You can list available storage classes for a the according flavors using the datasource `stackit_sqlserverflex_flavors`. Will be required in the future. Set a value to prevent breaking changes.
                         type: string
                       size:
-                        description: (Number)
+                        description: |-
+                          (Number) The storage size in Gigabytes. Will be required in the future. Set a value to prevent breaking changes.
+                          The storage size in Gigabytes. Will be required in the future. Set a value to prevent breaking changes.
                         type: number
                     type: object
                   version:
-                    description: (String)
+                    description: |-
+                      (String) The sqlserver version used for the instance. Possible values are: 2022. Will be required in the future. Set a value to prevent breaking changes.
+                      The sqlserver version used for the instance. Possible values are: `2022`. Will be required in the future. Set a value to prevent breaking changes.
                     type: string
                 type: object
               initProvider:
@@ -132,18 +197,43 @@ spec:
                 properties:
                   acl:
                     description: |-
-                      (List of String) The Access Control List (ACL) for the SQLServer Flex instance.
+                      (List of String, Deprecated) The Access Control List (ACL) for the SQLServer Flex instance.
                       The Access Control List (ACL) for the SQLServer Flex instance.
                     items:
                       type: string
                     type: array
                   backupSchedule:
                     description: |-
-                      (String) The backup schedule. Should follow the cron scheduling system format (e.g. "0 0 * * *")
-                      The backup schedule. Should follow the cron scheduling system format (e.g. "0 0 * * *")
+                      (String) The backup schedule. Should follow the cron scheduling system format (e.g. "0 0 * * *") Will be required in the future. Set a value to prevent breaking changes.
+                      The backup schedule. Should follow the cron scheduling system format (e.g. "0 0 * * *") Will be required in the future. Set a value to prevent breaking changes.
                     type: string
+                  encryption:
+                    description: (Attributes) Parameter to define which key to use
+                      for storage encryption. (see below for nested schema)
+                    properties:
+                      kekKeyId:
+                        description: |-
+                          KMS to use for the encryption.
+                          UUID of the key within the STACKIT-KMS to use for the encryption.
+                        type: string
+                      kekKeyVersion:
+                        description: |-
+                          KMS to use for the encryption.
+                          Version of the key within the STACKIT-KMS to use for the encryption.
+                        type: string
+                      kekKeyringId:
+                        description: |-
+                          KMS.
+                          UUID of the keyring where the key is located within the STACKTI-KMS.
+                        type: string
+                      serviceAccount:
+                        description: |-
+                          Account linked to the Key within the STACKIT-KMS.
+                          Service-Account linked to the Key within the STACKIT-KMS.
+                        type: string
+                    type: object
                   flavor:
-                    description: (Attributes) (see below for nested schema)
+                    description: (Attributes, Deprecated) (see below for nested schema)
                     properties:
                       cpu:
                         description: (Number)
@@ -152,16 +242,42 @@ spec:
                         description: (Number)
                         type: number
                     type: object
+                  flavorId:
+                    description: |-
+                      (String) The flavor ID of the SQLServer Flex instance. Can only be set when flavor and replicas are not set. You can list available flavors using the datasource stackit_sqlserverflex_flavors.
+                      The flavor ID of the SQLServer Flex instance. Can only be set when `flavor` and `replicas` are not set. You can list available flavors using the datasource `stackit_sqlserverflex_flavors`.
+                    type: string
                   name:
                     description: |-
                       (String) Instance name.
                       Instance name.
                     type: string
+                  network:
+                    description: (Attributes) The network configuration of the instance.
+                      Will be required in the future. Set a value to prevent breaking
+                      changes. (see below for nested schema)
+                    properties:
+                      accessScope:
+                        description: |-
+                          (String) The network access scope of the instance. This feature is in private preview. Supplying this object is only permitted for enabled accounts. If your account does not have access, the request will be rejected. Possible values are: PUBLIC, SNA.
+                          The network access scope of the instance. This feature is in private preview. Supplying this object is only permitted for enabled accounts. If your account does not have access, the request will be rejected. Possible values are: `PUBLIC`, `SNA`.
+                        type: string
+                      acl:
+                        description: |-
+                          (List of String, Deprecated) The Access Control List (ACL) for the SQLServer Flex instance.
+                          List of IPV4 cidr.
+                        items:
+                          type: string
+                        type: array
+                    type: object
                   options:
-                    description: (Attributes) (see below for nested schema)
+                    description: (Attributes, Deprecated) (see below for nested schema)
                     properties:
                       retentionDays:
-                        description: (Number)
+                        description: (Number) The days (30 to 90) for how long the
+                          backup files should be stored before cleaned up. Will be
+                          required in the future. Set a value to prevent breaking
+                          changes.
                         type: number
                     type: object
                   projectId:
@@ -174,18 +290,32 @@ spec:
                       (String) The resource region. If not defined, the provider region is used.
                       The resource region. If not defined, the provider region is used.
                     type: string
+                  retentionDays:
+                    description: |-
+                      (Number) The days (30 to 90) for how long the backup files should be stored before cleaned up. Will be required in the future. Set a value to prevent breaking changes.
+                      The days (30 to 90) for how long the backup files should be stored before cleaned up. Will be required in the future. Set a value to prevent breaking changes.
+                    type: number
                   storage:
-                    description: (Attributes) (see below for nested schema)
+                    description: (Attributes) The object containing information about
+                      the storage size and class. Will be required in the future.
+                      Set a value to prevent breaking changes. (see below for nested
+                      schema)
                     properties:
                       class:
-                        description: (String)
+                        description: |-
+                          (String) The storage class. You can list available storage classes for a the according flavors using the datasource stackit_sqlserverflex_flavors. Will be required in the future. Set a value to prevent breaking changes.
+                          The storage class. You can list available storage classes for a the according flavors using the datasource `stackit_sqlserverflex_flavors`. Will be required in the future. Set a value to prevent breaking changes.
                         type: string
                       size:
-                        description: (Number)
+                        description: |-
+                          (Number) The storage size in Gigabytes. Will be required in the future. Set a value to prevent breaking changes.
+                          The storage size in Gigabytes. Will be required in the future. Set a value to prevent breaking changes.
                         type: number
                     type: object
                   version:
-                    description: (String)
+                    description: |-
+                      (String) The sqlserver version used for the instance. Possible values are: 2022. Will be required in the future. Set a value to prevent breaking changes.
+                      The sqlserver version used for the instance. Possible values are: `2022`. Will be required in the future. Set a value to prevent breaking changes.
                     type: string
                 type: object
               managementPolicies:
@@ -247,10 +377,6 @@ spec:
             - forProvider
             type: object
             x-kubernetes-validations:
-            - message: spec.forProvider.flavor is a required parameter
-              rule: '!(''*'' in self.managementPolicies || ''Create'' in self.managementPolicies
-                || ''Update'' in self.managementPolicies) || has(self.forProvider.flavor)
-                || (has(self.initProvider) && has(self.initProvider.flavor))'
             - message: spec.forProvider.name is a required parameter
               rule: '!(''*'' in self.managementPolicies || ''Create'' in self.managementPolicies
                 || ''Update'' in self.managementPolicies) || has(self.forProvider.name)
@@ -266,18 +392,48 @@ spec:
                 properties:
                   acl:
                     description: |-
-                      (List of String) The Access Control List (ACL) for the SQLServer Flex instance.
+                      (List of String, Deprecated) The Access Control List (ACL) for the SQLServer Flex instance.
                       The Access Control List (ACL) for the SQLServer Flex instance.
                     items:
                       type: string
                     type: array
                   backupSchedule:
                     description: |-
-                      (String) The backup schedule. Should follow the cron scheduling system format (e.g. "0 0 * * *")
-                      The backup schedule. Should follow the cron scheduling system format (e.g. "0 0 * * *")
+                      (String) The backup schedule. Should follow the cron scheduling system format (e.g. "0 0 * * *") Will be required in the future. Set a value to prevent breaking changes.
+                      The backup schedule. Should follow the cron scheduling system format (e.g. "0 0 * * *") Will be required in the future. Set a value to prevent breaking changes.
                     type: string
+                  edition:
+                    description: |-
+                      (String) Edition of the MSSQL server instance.
+                      Edition of the MSSQL server instance.
+                    type: string
+                  encryption:
+                    description: (Attributes) Parameter to define which key to use
+                      for storage encryption. (see below for nested schema)
+                    properties:
+                      kekKeyId:
+                        description: |-
+                          KMS to use for the encryption.
+                          UUID of the key within the STACKIT-KMS to use for the encryption.
+                        type: string
+                      kekKeyVersion:
+                        description: |-
+                          KMS to use for the encryption.
+                          Version of the key within the STACKIT-KMS to use for the encryption.
+                        type: string
+                      kekKeyringId:
+                        description: |-
+                          KMS.
+                          UUID of the keyring where the key is located within the STACKTI-KMS.
+                        type: string
+                      serviceAccount:
+                        description: |-
+                          Account linked to the Key within the STACKIT-KMS.
+                          Service-Account linked to the Key within the STACKIT-KMS.
+                        type: string
+                    type: object
                   flavor:
-                    description: (Attributes) (see below for nested schema)
+                    description: (Attributes, Deprecated) (see below for nested schema)
                     properties:
                       cpu:
                         description: (Number)
@@ -292,6 +448,11 @@ spec:
                         description: (Number)
                         type: number
                     type: object
+                  flavorId:
+                    description: |-
+                      (String) The flavor ID of the SQLServer Flex instance. Can only be set when flavor and replicas are not set. You can list available flavors using the datasource stackit_sqlserverflex_flavors.
+                      The flavor ID of the SQLServer Flex instance. Can only be set when `flavor` and `replicas` are not set. You can list available flavors using the datasource `stackit_sqlserverflex_flavors`.
+                    type: string
                   id:
                     description: It is structured as "project_id,region,instance_id".
                     type: string
@@ -305,14 +466,45 @@ spec:
                       (String) Instance name.
                       Instance name.
                     type: string
+                  network:
+                    description: (Attributes) The network configuration of the instance.
+                      Will be required in the future. Set a value to prevent breaking
+                      changes. (see below for nested schema)
+                    properties:
+                      accessScope:
+                        description: |-
+                          (String) The network access scope of the instance. This feature is in private preview. Supplying this object is only permitted for enabled accounts. If your account does not have access, the request will be rejected. Possible values are: PUBLIC, SNA.
+                          The network access scope of the instance. This feature is in private preview. Supplying this object is only permitted for enabled accounts. If your account does not have access, the request will be rejected. Possible values are: `PUBLIC`, `SNA`.
+                        type: string
+                      acl:
+                        description: |-
+                          (List of String, Deprecated) The Access Control List (ACL) for the SQLServer Flex instance.
+                          List of IPV4 cidr.
+                        items:
+                          type: string
+                        type: array
+                      instanceAddress:
+                        description: |-
+                          (String) Address of this instance.
+                          Address of this instance.
+                        type: string
+                      routerAddress:
+                        description: |-
+                          (String) Address of the router.
+                          Address of the router.
+                        type: string
+                    type: object
                   options:
-                    description: (Attributes) (see below for nested schema)
+                    description: (Attributes, Deprecated) (see below for nested schema)
                     properties:
                       edition:
-                        description: (String)
+                        description: (String) Edition of the MSSQL server instance.
                         type: string
                       retentionDays:
-                        description: (Number)
+                        description: (Number) The days (30 to 90) for how long the
+                          backup files should be stored before cleaned up. Will be
+                          required in the future. Set a value to prevent breaking
+                          changes.
                         type: number
                     type: object
                   projectId:
@@ -328,18 +520,32 @@ spec:
                   replicas:
                     description: (Number)
                     type: number
+                  retentionDays:
+                    description: |-
+                      (Number) The days (30 to 90) for how long the backup files should be stored before cleaned up. Will be required in the future. Set a value to prevent breaking changes.
+                      The days (30 to 90) for how long the backup files should be stored before cleaned up. Will be required in the future. Set a value to prevent breaking changes.
+                    type: number
                   storage:
-                    description: (Attributes) (see below for nested schema)
+                    description: (Attributes) The object containing information about
+                      the storage size and class. Will be required in the future.
+                      Set a value to prevent breaking changes. (see below for nested
+                      schema)
                     properties:
                       class:
-                        description: (String)
+                        description: |-
+                          (String) The storage class. You can list available storage classes for a the according flavors using the datasource stackit_sqlserverflex_flavors. Will be required in the future. Set a value to prevent breaking changes.
+                          The storage class. You can list available storage classes for a the according flavors using the datasource `stackit_sqlserverflex_flavors`. Will be required in the future. Set a value to prevent breaking changes.
                         type: string
                       size:
-                        description: (Number)
+                        description: |-
+                          (Number) The storage size in Gigabytes. Will be required in the future. Set a value to prevent breaking changes.
+                          The storage size in Gigabytes. Will be required in the future. Set a value to prevent breaking changes.
                         type: number
                     type: object
                   version:
-                    description: (String)
+                    description: |-
+                      (String) The sqlserver version used for the instance. Possible values are: 2022. Will be required in the future. Set a value to prevent breaking changes.
+                      The sqlserver version used for the instance. Possible values are: `2022`. Will be required in the future. Set a value to prevent breaking changes.
                     type: string
                 type: object
               conditions:

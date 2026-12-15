@@ -13,5 +13,5 @@ spec:
         testing.upbound.io/example-name: example
     projectId: xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx
     roles:
-    - role
+    - login
     username: username

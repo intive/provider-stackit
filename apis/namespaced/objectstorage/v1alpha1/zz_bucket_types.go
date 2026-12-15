@@ -20,6 +20,10 @@ type BucketInitParameters struct {
 	// The bucket name. It must be DNS conform.
 	Name *string `json:"name,omitempty" tf:"name,omitempty"`
 
+	// level compliance lock.
+	// Enable Object Lock on this bucket. Can only be set at creation time. Requires an active project-level compliance lock.
+	ObjectLock *bool `json:"objectLock,omitempty" tf:"object_lock,omitempty"`
+
 	// (String) STACKIT Project ID to which the bucket is associated.
 	// STACKIT Project ID to which the bucket is associated.
 	ProjectID *string `json:"projectId,omitempty" tf:"project_id,omitempty"`
@@ -37,6 +41,10 @@ type BucketObservation struct {
 	// (String) The bucket name. It must be DNS conform.
 	// The bucket name. It must be DNS conform.
 	Name *string `json:"name,omitempty" tf:"name,omitempty"`
+
+	// level compliance lock.
+	// Enable Object Lock on this bucket. Can only be set at creation time. Requires an active project-level compliance lock.
+	ObjectLock *bool `json:"objectLock,omitempty" tf:"object_lock,omitempty"`
 
 	// (String) STACKIT Project ID to which the bucket is associated.
 	// STACKIT Project ID to which the bucket is associated.
@@ -59,6 +67,11 @@ type BucketParameters struct {
 	// The bucket name. It must be DNS conform.
 	// +kubebuilder:validation:Optional
 	Name *string `json:"name,omitempty" tf:"name,omitempty"`
+
+	// level compliance lock.
+	// Enable Object Lock on this bucket. Can only be set at creation time. Requires an active project-level compliance lock.
+	// +kubebuilder:validation:Optional
+	ObjectLock *bool `json:"objectLock,omitempty" tf:"object_lock,omitempty"`
 
 	// (String) STACKIT Project ID to which the bucket is associated.
 	// STACKIT Project ID to which the bucket is associated.
@@ -98,7 +111,7 @@ type BucketStatus struct {
 // +kubebuilder:subresource:status
 // +kubebuilder:storageversion
 
-// Bucket is the Schema for the Buckets API. ObjectStorage bucket resource schema. Must have a region specified in the provider configuration. If you are creating credentialsgroup and bucket resources simultaneously, please include the depends_on field so that they are created sequentially. This prevents errors from concurrent calls to the service enablement that is done in the background.
+// Bucket is the Schema for the Buckets API. ObjectStorage bucket resource schema. Must have a region specified in the provider configuration. ~> This resource cannot be destroyed if the bucket contains objects. Please ensure the bucket is empty before attempting to destroy it.
 // +kubebuilder:printcolumn:name="SYNCED",type="string",JSONPath=".status.conditions[?(@.type=='Synced')].status"
 // +kubebuilder:printcolumn:name="READY",type="string",JSONPath=".status.conditions[?(@.type=='Ready')].status"
 // +kubebuilder:printcolumn:name="EXTERNAL-NAME",type="string",JSONPath=".metadata.annotations.crossplane\\.io/external-name"

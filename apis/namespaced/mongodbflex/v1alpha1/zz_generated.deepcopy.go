@@ -696,6 +696,22 @@ func (in *UserInitParameters) DeepCopyInto(out *UserInitParameters) {
 			}
 		}
 	}
+	if in.RotateWhenChanged != nil {
+		in, out := &in.RotateWhenChanged, &out.RotateWhenChanged
+		*out = make(map[string]*string, len(*in))
+		for key, val := range *in {
+			var outVal *string
+			if val == nil {
+				(*out)[key] = nil
+			} else {
+				inVal := (*in)[key]
+				in, out := &inVal, &outVal
+				*out = new(string)
+				**out = **in
+			}
+			(*out)[key] = outVal
+		}
+	}
 	if in.Username != nil {
 		in, out := &in.Username, &out.Username
 		*out = new(string)
@@ -794,6 +810,22 @@ func (in *UserObservation) DeepCopyInto(out *UserObservation) {
 			}
 		}
 	}
+	if in.RotateWhenChanged != nil {
+		in, out := &in.RotateWhenChanged, &out.RotateWhenChanged
+		*out = make(map[string]*string, len(*in))
+		for key, val := range *in {
+			var outVal *string
+			if val == nil {
+				(*out)[key] = nil
+			} else {
+				inVal := (*in)[key]
+				in, out := &inVal, &outVal
+				*out = new(string)
+				**out = **in
+			}
+			(*out)[key] = outVal
+		}
+	}
 	if in.UserID != nil {
 		in, out := &in.UserID, &out.UserID
 		*out = new(string)
@@ -858,6 +890,22 @@ func (in *UserParameters) DeepCopyInto(out *UserParameters) {
 				*out = new(string)
 				**out = **in
 			}
+		}
+	}
+	if in.RotateWhenChanged != nil {
+		in, out := &in.RotateWhenChanged, &out.RotateWhenChanged
+		*out = make(map[string]*string, len(*in))
+		for key, val := range *in {
+			var outVal *string
+			if val == nil {
+				(*out)[key] = nil
+			} else {
+				inVal := (*in)[key]
+				in, out := &inVal, &outVal
+				*out = new(string)
+				**out = **in
+			}
+			(*out)[key] = outVal
 		}
 	}
 	if in.Username != nil {

@@ -36,6 +36,9 @@ spec:
       openAPIV3Schema:
         description: Instance is the Schema for the Instances API. Redis instance
           resource schema. Must have a region specified in the provider configuration.
+          !> The stackit_redis_instance resource is deprecated and will be removed
+          after August 2027, use stackit_valkey_instance (Key Value Store) instead.
+          For more information on how to migrate, see the migration guide https://docs.stackit.cloud/products/databases/key-value-store/tutorials/migrate-data-to-a-new-instance/.
         properties:
           apiVersion:
             description: |-
@@ -194,6 +197,11 @@ spec:
                       (String) STACKIT project ID to which the instance is associated.
                       STACKIT project ID to which the instance is associated.
                     type: string
+                  region:
+                    description: |-
+                      (String) The resource region. If not defined, the provider region is used.
+                      The resource region. If not defined, the provider region is used.
+                    type: string
                   version:
                     description: |-
                       (String) The service version.
@@ -348,6 +356,11 @@ spec:
                       (String) STACKIT project ID to which the instance is associated.
                       STACKIT project ID to which the instance is associated.
                     type: string
+                  region:
+                    description: |-
+                      (String) The resource region. If not defined, the provider region is used.
+                      The resource region. If not defined, the provider region is used.
+                    type: string
                   version:
                     description: |-
                       (String) The service version.
@@ -447,7 +460,7 @@ spec:
                     description: (String)
                     type: string
                   id:
-                    description: It is structured as "project_id,instance_id".
+                    description: It is structured as "project_id,region,instance_id".
                     type: string
                   imageUrl:
                     description: (String)
@@ -596,6 +609,11 @@ spec:
                     description: |-
                       (String) STACKIT project ID to which the instance is associated.
                       STACKIT project ID to which the instance is associated.
+                    type: string
+                  region:
+                    description: |-
+                      (String) The resource region. If not defined, the provider region is used.
+                      The resource region. If not defined, the provider region is used.
                     type: string
                   version:
                     description: |-

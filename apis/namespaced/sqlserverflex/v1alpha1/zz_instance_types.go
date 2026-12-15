@@ -14,6 +14,67 @@ import (
 	v2 "github.com/crossplane/crossplane-runtime/v2/apis/common/v2"
 )
 
+type EncryptionInitParameters struct {
+
+	// KMS to use for the encryption.
+	// UUID of the key within the STACKIT-KMS to use for the encryption.
+	KekKeyID *string `json:"kekKeyId,omitempty" tf:"kek_key_id,omitempty"`
+
+	// KMS to use for the encryption.
+	// Version of the key within the STACKIT-KMS to use for the encryption.
+	KekKeyVersion *string `json:"kekKeyVersion,omitempty" tf:"kek_key_version,omitempty"`
+
+	// KMS.
+	// UUID of the keyring where the key is located within the STACKTI-KMS.
+	KekKeyringID *string `json:"kekKeyringId,omitempty" tf:"kek_keyring_id,omitempty"`
+
+	// Account linked to the Key within the STACKIT-KMS.
+	// Service-Account linked to the Key within the STACKIT-KMS.
+	ServiceAccount *string `json:"serviceAccount,omitempty" tf:"service_account,omitempty"`
+}
+
+type EncryptionObservation struct {
+
+	// KMS to use for the encryption.
+	// UUID of the key within the STACKIT-KMS to use for the encryption.
+	KekKeyID *string `json:"kekKeyId,omitempty" tf:"kek_key_id,omitempty"`
+
+	// KMS to use for the encryption.
+	// Version of the key within the STACKIT-KMS to use for the encryption.
+	KekKeyVersion *string `json:"kekKeyVersion,omitempty" tf:"kek_key_version,omitempty"`
+
+	// KMS.
+	// UUID of the keyring where the key is located within the STACKTI-KMS.
+	KekKeyringID *string `json:"kekKeyringId,omitempty" tf:"kek_keyring_id,omitempty"`
+
+	// Account linked to the Key within the STACKIT-KMS.
+	// Service-Account linked to the Key within the STACKIT-KMS.
+	ServiceAccount *string `json:"serviceAccount,omitempty" tf:"service_account,omitempty"`
+}
+
+type EncryptionParameters struct {
+
+	// KMS to use for the encryption.
+	// UUID of the key within the STACKIT-KMS to use for the encryption.
+	// +kubebuilder:validation:Optional
+	KekKeyID *string `json:"kekKeyId" tf:"kek_key_id,omitempty"`
+
+	// KMS to use for the encryption.
+	// Version of the key within the STACKIT-KMS to use for the encryption.
+	// +kubebuilder:validation:Optional
+	KekKeyVersion *string `json:"kekKeyVersion" tf:"kek_key_version,omitempty"`
+
+	// KMS.
+	// UUID of the keyring where the key is located within the STACKTI-KMS.
+	// +kubebuilder:validation:Optional
+	KekKeyringID *string `json:"kekKeyringId" tf:"kek_keyring_id,omitempty"`
+
+	// Account linked to the Key within the STACKIT-KMS.
+	// Service-Account linked to the Key within the STACKIT-KMS.
+	// +kubebuilder:validation:Optional
+	ServiceAccount *string `json:"serviceAccount" tf:"service_account,omitempty"`
+}
+
 type FlavorInitParameters struct {
 
 	// (Number)
@@ -51,22 +112,32 @@ type FlavorParameters struct {
 
 type InstanceInitParameters struct {
 
-	// (List of String) The Access Control List (ACL) for the SQLServer Flex instance.
+	// (List of String, Deprecated) The Access Control List (ACL) for the SQLServer Flex instance.
 	// The Access Control List (ACL) for the SQLServer Flex instance.
 	ACL []*string `json:"acl,omitempty" tf:"acl,omitempty"`
 
-	// (String) The backup schedule. Should follow the cron scheduling system format (e.g. "0 0 * * *")
-	// The backup schedule. Should follow the cron scheduling system format (e.g. "0 0 * * *")
+	// (String) The backup schedule. Should follow the cron scheduling system format (e.g. "0 0 * * *") Will be required in the future. Set a value to prevent breaking changes.
+	// The backup schedule. Should follow the cron scheduling system format (e.g. "0 0 * * *") Will be required in the future. Set a value to prevent breaking changes.
 	BackupSchedule *string `json:"backupSchedule,omitempty" tf:"backup_schedule,omitempty"`
 
-	// (Attributes) (see below for nested schema)
+	// (Attributes) Parameter to define which key to use for storage encryption. (see below for nested schema)
+	Encryption *EncryptionInitParameters `json:"encryption,omitempty" tf:"encryption,omitempty"`
+
+	// (Attributes, Deprecated) (see below for nested schema)
 	Flavor *FlavorInitParameters `json:"flavor,omitempty" tf:"flavor,omitempty"`
+
+	// (String) The flavor ID of the SQLServer Flex instance. Can only be set when flavor and replicas are not set. You can list available flavors using the datasource stackit_sqlserverflex_flavors.
+	// The flavor ID of the SQLServer Flex instance. Can only be set when `flavor` and `replicas` are not set. You can list available flavors using the datasource `stackit_sqlserverflex_flavors`.
+	FlavorID *string `json:"flavorId,omitempty" tf:"flavor_id,omitempty"`
 
 	// (String) Instance name.
 	// Instance name.
 	Name *string `json:"name,omitempty" tf:"name,omitempty"`
 
-	// (Attributes) (see below for nested schema)
+	// (Attributes) The network configuration of the instance. Will be required in the future. Set a value to prevent breaking changes. (see below for nested schema)
+	Network *NetworkInitParameters `json:"network,omitempty" tf:"network,omitempty"`
+
+	// (Attributes, Deprecated) (see below for nested schema)
 	Options *OptionsInitParameters `json:"options,omitempty" tf:"options,omitempty"`
 
 	// (String) STACKIT project ID to which the instance is associated.
@@ -77,25 +148,41 @@ type InstanceInitParameters struct {
 	// The resource region. If not defined, the provider region is used.
 	Region *string `json:"region,omitempty" tf:"region,omitempty"`
 
-	// (Attributes) (see below for nested schema)
+	// (Number) The days (30 to 90) for how long the backup files should be stored before cleaned up. Will be required in the future. Set a value to prevent breaking changes.
+	// The days (30 to 90) for how long the backup files should be stored before cleaned up. Will be required in the future. Set a value to prevent breaking changes.
+	RetentionDays *float64 `json:"retentionDays,omitempty" tf:"retention_days,omitempty"`
+
+	// (Attributes) The object containing information about the storage size and class. Will be required in the future. Set a value to prevent breaking changes. (see below for nested schema)
 	Storage *StorageInitParameters `json:"storage,omitempty" tf:"storage,omitempty"`
 
-	// (String)
+	// (String) The sqlserver version used for the instance. Possible values are: 2022. Will be required in the future. Set a value to prevent breaking changes.
+	// The sqlserver version used for the instance. Possible values are: `2022`. Will be required in the future. Set a value to prevent breaking changes.
 	Version *string `json:"version,omitempty" tf:"version,omitempty"`
 }
 
 type InstanceObservation struct {
 
-	// (List of String) The Access Control List (ACL) for the SQLServer Flex instance.
+	// (List of String, Deprecated) The Access Control List (ACL) for the SQLServer Flex instance.
 	// The Access Control List (ACL) for the SQLServer Flex instance.
 	ACL []*string `json:"acl,omitempty" tf:"acl,omitempty"`
 
-	// (String) The backup schedule. Should follow the cron scheduling system format (e.g. "0 0 * * *")
-	// The backup schedule. Should follow the cron scheduling system format (e.g. "0 0 * * *")
+	// (String) The backup schedule. Should follow the cron scheduling system format (e.g. "0 0 * * *") Will be required in the future. Set a value to prevent breaking changes.
+	// The backup schedule. Should follow the cron scheduling system format (e.g. "0 0 * * *") Will be required in the future. Set a value to prevent breaking changes.
 	BackupSchedule *string `json:"backupSchedule,omitempty" tf:"backup_schedule,omitempty"`
 
-	// (Attributes) (see below for nested schema)
+	// (String) Edition of the MSSQL server instance.
+	// Edition of the MSSQL server instance.
+	Edition *string `json:"edition,omitempty" tf:"edition,omitempty"`
+
+	// (Attributes) Parameter to define which key to use for storage encryption. (see below for nested schema)
+	Encryption *EncryptionObservation `json:"encryption,omitempty" tf:"encryption,omitempty"`
+
+	// (Attributes, Deprecated) (see below for nested schema)
 	Flavor *FlavorObservation `json:"flavor,omitempty" tf:"flavor,omitempty"`
+
+	// (String) The flavor ID of the SQLServer Flex instance. Can only be set when flavor and replicas are not set. You can list available flavors using the datasource stackit_sqlserverflex_flavors.
+	// The flavor ID of the SQLServer Flex instance. Can only be set when `flavor` and `replicas` are not set. You can list available flavors using the datasource `stackit_sqlserverflex_flavors`.
+	FlavorID *string `json:"flavorId,omitempty" tf:"flavor_id,omitempty"`
 
 	// It is structured as "project_id,region,instance_id".
 	ID *string `json:"id,omitempty" tf:"id,omitempty"`
@@ -108,7 +195,10 @@ type InstanceObservation struct {
 	// Instance name.
 	Name *string `json:"name,omitempty" tf:"name,omitempty"`
 
-	// (Attributes) (see below for nested schema)
+	// (Attributes) The network configuration of the instance. Will be required in the future. Set a value to prevent breaking changes. (see below for nested schema)
+	Network *NetworkObservation `json:"network,omitempty" tf:"network,omitempty"`
+
+	// (Attributes, Deprecated) (see below for nested schema)
 	Options *OptionsObservation `json:"options,omitempty" tf:"options,omitempty"`
 
 	// (String) STACKIT project ID to which the instance is associated.
@@ -122,35 +212,53 @@ type InstanceObservation struct {
 	// (Number)
 	Replicas *float64 `json:"replicas,omitempty" tf:"replicas,omitempty"`
 
-	// (Attributes) (see below for nested schema)
+	// (Number) The days (30 to 90) for how long the backup files should be stored before cleaned up. Will be required in the future. Set a value to prevent breaking changes.
+	// The days (30 to 90) for how long the backup files should be stored before cleaned up. Will be required in the future. Set a value to prevent breaking changes.
+	RetentionDays *float64 `json:"retentionDays,omitempty" tf:"retention_days,omitempty"`
+
+	// (Attributes) The object containing information about the storage size and class. Will be required in the future. Set a value to prevent breaking changes. (see below for nested schema)
 	Storage *StorageObservation `json:"storage,omitempty" tf:"storage,omitempty"`
 
-	// (String)
+	// (String) The sqlserver version used for the instance. Possible values are: 2022. Will be required in the future. Set a value to prevent breaking changes.
+	// The sqlserver version used for the instance. Possible values are: `2022`. Will be required in the future. Set a value to prevent breaking changes.
 	Version *string `json:"version,omitempty" tf:"version,omitempty"`
 }
 
 type InstanceParameters struct {
 
-	// (List of String) The Access Control List (ACL) for the SQLServer Flex instance.
+	// (List of String, Deprecated) The Access Control List (ACL) for the SQLServer Flex instance.
 	// The Access Control List (ACL) for the SQLServer Flex instance.
 	// +kubebuilder:validation:Optional
 	ACL []*string `json:"acl,omitempty" tf:"acl,omitempty"`
 
-	// (String) The backup schedule. Should follow the cron scheduling system format (e.g. "0 0 * * *")
-	// The backup schedule. Should follow the cron scheduling system format (e.g. "0 0 * * *")
+	// (String) The backup schedule. Should follow the cron scheduling system format (e.g. "0 0 * * *") Will be required in the future. Set a value to prevent breaking changes.
+	// The backup schedule. Should follow the cron scheduling system format (e.g. "0 0 * * *") Will be required in the future. Set a value to prevent breaking changes.
 	// +kubebuilder:validation:Optional
 	BackupSchedule *string `json:"backupSchedule,omitempty" tf:"backup_schedule,omitempty"`
 
-	// (Attributes) (see below for nested schema)
+	// (Attributes) Parameter to define which key to use for storage encryption. (see below for nested schema)
+	// +kubebuilder:validation:Optional
+	Encryption *EncryptionParameters `json:"encryption,omitempty" tf:"encryption,omitempty"`
+
+	// (Attributes, Deprecated) (see below for nested schema)
 	// +kubebuilder:validation:Optional
 	Flavor *FlavorParameters `json:"flavor,omitempty" tf:"flavor,omitempty"`
+
+	// (String) The flavor ID of the SQLServer Flex instance. Can only be set when flavor and replicas are not set. You can list available flavors using the datasource stackit_sqlserverflex_flavors.
+	// The flavor ID of the SQLServer Flex instance. Can only be set when `flavor` and `replicas` are not set. You can list available flavors using the datasource `stackit_sqlserverflex_flavors`.
+	// +kubebuilder:validation:Optional
+	FlavorID *string `json:"flavorId,omitempty" tf:"flavor_id,omitempty"`
 
 	// (String) Instance name.
 	// Instance name.
 	// +kubebuilder:validation:Optional
 	Name *string `json:"name,omitempty" tf:"name,omitempty"`
 
-	// (Attributes) (see below for nested schema)
+	// (Attributes) The network configuration of the instance. Will be required in the future. Set a value to prevent breaking changes. (see below for nested schema)
+	// +kubebuilder:validation:Optional
+	Network *NetworkParameters `json:"network,omitempty" tf:"network,omitempty"`
+
+	// (Attributes, Deprecated) (see below for nested schema)
 	// +kubebuilder:validation:Optional
 	Options *OptionsParameters `json:"options,omitempty" tf:"options,omitempty"`
 
@@ -164,62 +272,117 @@ type InstanceParameters struct {
 	// +kubebuilder:validation:Optional
 	Region *string `json:"region,omitempty" tf:"region,omitempty"`
 
-	// (Attributes) (see below for nested schema)
+	// (Number) The days (30 to 90) for how long the backup files should be stored before cleaned up. Will be required in the future. Set a value to prevent breaking changes.
+	// The days (30 to 90) for how long the backup files should be stored before cleaned up. Will be required in the future. Set a value to prevent breaking changes.
+	// +kubebuilder:validation:Optional
+	RetentionDays *float64 `json:"retentionDays,omitempty" tf:"retention_days,omitempty"`
+
+	// (Attributes) The object containing information about the storage size and class. Will be required in the future. Set a value to prevent breaking changes. (see below for nested schema)
 	// +kubebuilder:validation:Optional
 	Storage *StorageParameters `json:"storage,omitempty" tf:"storage,omitempty"`
 
-	// (String)
+	// (String) The sqlserver version used for the instance. Possible values are: 2022. Will be required in the future. Set a value to prevent breaking changes.
+	// The sqlserver version used for the instance. Possible values are: `2022`. Will be required in the future. Set a value to prevent breaking changes.
 	// +kubebuilder:validation:Optional
 	Version *string `json:"version,omitempty" tf:"version,omitempty"`
 }
 
+type NetworkInitParameters struct {
+
+	// (List of String, Deprecated) The Access Control List (ACL) for the SQLServer Flex instance.
+	// List of IPV4 cidr.
+	ACL []*string `json:"acl,omitempty" tf:"acl,omitempty"`
+
+	// (String) The network access scope of the instance. This feature is in private preview. Supplying this object is only permitted for enabled accounts. If your account does not have access, the request will be rejected. Possible values are: PUBLIC, SNA.
+	// The network access scope of the instance. This feature is in private preview. Supplying this object is only permitted for enabled accounts. If your account does not have access, the request will be rejected. Possible values are: `PUBLIC`, `SNA`.
+	AccessScope *string `json:"accessScope,omitempty" tf:"access_scope,omitempty"`
+}
+
+type NetworkObservation struct {
+
+	// (List of String, Deprecated) The Access Control List (ACL) for the SQLServer Flex instance.
+	// List of IPV4 cidr.
+	ACL []*string `json:"acl,omitempty" tf:"acl,omitempty"`
+
+	// (String) The network access scope of the instance. This feature is in private preview. Supplying this object is only permitted for enabled accounts. If your account does not have access, the request will be rejected. Possible values are: PUBLIC, SNA.
+	// The network access scope of the instance. This feature is in private preview. Supplying this object is only permitted for enabled accounts. If your account does not have access, the request will be rejected. Possible values are: `PUBLIC`, `SNA`.
+	AccessScope *string `json:"accessScope,omitempty" tf:"access_scope,omitempty"`
+
+	// (String) Address of this instance.
+	// Address of this instance.
+	InstanceAddress *string `json:"instanceAddress,omitempty" tf:"instance_address,omitempty"`
+
+	// (String) Address of the router.
+	// Address of the router.
+	RouterAddress *string `json:"routerAddress,omitempty" tf:"router_address,omitempty"`
+}
+
+type NetworkParameters struct {
+
+	// (List of String, Deprecated) The Access Control List (ACL) for the SQLServer Flex instance.
+	// List of IPV4 cidr.
+	// +kubebuilder:validation:Optional
+	ACL []*string `json:"acl,omitempty" tf:"acl,omitempty"`
+
+	// (String) The network access scope of the instance. This feature is in private preview. Supplying this object is only permitted for enabled accounts. If your account does not have access, the request will be rejected. Possible values are: PUBLIC, SNA.
+	// The network access scope of the instance. This feature is in private preview. Supplying this object is only permitted for enabled accounts. If your account does not have access, the request will be rejected. Possible values are: `PUBLIC`, `SNA`.
+	// +kubebuilder:validation:Optional
+	AccessScope *string `json:"accessScope,omitempty" tf:"access_scope,omitempty"`
+}
+
 type OptionsInitParameters struct {
 
-	// (Number)
+	// (Number) The days (30 to 90) for how long the backup files should be stored before cleaned up. Will be required in the future. Set a value to prevent breaking changes.
 	RetentionDays *float64 `json:"retentionDays,omitempty" tf:"retention_days,omitempty"`
 }
 
 type OptionsObservation struct {
 
-	// (String)
+	// (String) Edition of the MSSQL server instance.
 	Edition *string `json:"edition,omitempty" tf:"edition,omitempty"`
 
-	// (Number)
+	// (Number) The days (30 to 90) for how long the backup files should be stored before cleaned up. Will be required in the future. Set a value to prevent breaking changes.
 	RetentionDays *float64 `json:"retentionDays,omitempty" tf:"retention_days,omitempty"`
 }
 
 type OptionsParameters struct {
 
-	// (Number)
+	// (Number) The days (30 to 90) for how long the backup files should be stored before cleaned up. Will be required in the future. Set a value to prevent breaking changes.
 	// +kubebuilder:validation:Optional
 	RetentionDays *float64 `json:"retentionDays,omitempty" tf:"retention_days,omitempty"`
 }
 
 type StorageInitParameters struct {
 
-	// (String)
+	// (String) The storage class. You can list available storage classes for a the according flavors using the datasource stackit_sqlserverflex_flavors. Will be required in the future. Set a value to prevent breaking changes.
+	// The storage class. You can list available storage classes for a the according flavors using the datasource `stackit_sqlserverflex_flavors`. Will be required in the future. Set a value to prevent breaking changes.
 	Class *string `json:"class,omitempty" tf:"class,omitempty"`
 
-	// (Number)
+	// (Number) The storage size in Gigabytes. Will be required in the future. Set a value to prevent breaking changes.
+	// The storage size in Gigabytes. Will be required in the future. Set a value to prevent breaking changes.
 	Size *float64 `json:"size,omitempty" tf:"size,omitempty"`
 }
 
 type StorageObservation struct {
 
-	// (String)
+	// (String) The storage class. You can list available storage classes for a the according flavors using the datasource stackit_sqlserverflex_flavors. Will be required in the future. Set a value to prevent breaking changes.
+	// The storage class. You can list available storage classes for a the according flavors using the datasource `stackit_sqlserverflex_flavors`. Will be required in the future. Set a value to prevent breaking changes.
 	Class *string `json:"class,omitempty" tf:"class,omitempty"`
 
-	// (Number)
+	// (Number) The storage size in Gigabytes. Will be required in the future. Set a value to prevent breaking changes.
+	// The storage size in Gigabytes. Will be required in the future. Set a value to prevent breaking changes.
 	Size *float64 `json:"size,omitempty" tf:"size,omitempty"`
 }
 
 type StorageParameters struct {
 
-	// (String)
+	// (String) The storage class. You can list available storage classes for a the according flavors using the datasource stackit_sqlserverflex_flavors. Will be required in the future. Set a value to prevent breaking changes.
+	// The storage class. You can list available storage classes for a the according flavors using the datasource `stackit_sqlserverflex_flavors`. Will be required in the future. Set a value to prevent breaking changes.
 	// +kubebuilder:validation:Optional
 	Class *string `json:"class,omitempty" tf:"class,omitempty"`
 
-	// (Number)
+	// (Number) The storage size in Gigabytes. Will be required in the future. Set a value to prevent breaking changes.
+	// The storage size in Gigabytes. Will be required in the future. Set a value to prevent breaking changes.
 	// +kubebuilder:validation:Optional
 	Size *float64 `json:"size,omitempty" tf:"size,omitempty"`
 }
@@ -260,7 +423,6 @@ type InstanceStatus struct {
 type Instance struct {
 	metav1.TypeMeta   `json:",inline"`
 	metav1.ObjectMeta `json:"metadata,omitempty"`
-	// +kubebuilder:validation:XValidation:rule="!('*' in self.managementPolicies || 'Create' in self.managementPolicies || 'Update' in self.managementPolicies) || has(self.forProvider.flavor) || (has(self.initProvider) && has(self.initProvider.flavor))",message="spec.forProvider.flavor is a required parameter"
 	// +kubebuilder:validation:XValidation:rule="!('*' in self.managementPolicies || 'Create' in self.managementPolicies || 'Update' in self.managementPolicies) || has(self.forProvider.name) || (has(self.initProvider) && has(self.initProvider.name))",message="spec.forProvider.name is a required parameter"
 	// +kubebuilder:validation:XValidation:rule="!('*' in self.managementPolicies || 'Create' in self.managementPolicies || 'Update' in self.managementPolicies) || has(self.forProvider.projectId) || (has(self.initProvider) && has(self.initProvider.projectId))",message="spec.forProvider.projectId is a required parameter"
 	Spec   InstanceSpec   `json:"spec"`

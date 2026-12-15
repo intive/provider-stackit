@@ -175,6 +175,14 @@ spec:
                       type: string
                     type: array
                     x-kubernetes-list-type: set
+                  rotateWhenChanged:
+                    additionalProperties:
+                      type: string
+                    description: |-
+                      (Map of String) A map of arbitrary key/value pairs that will force recreation of the resource when they change, enabling resource rotation based on external conditions such as a rotating timestamp. Changing this forces a new resource to be created.
+                      A map of arbitrary key/value pairs that will force recreation of the resource when they change, enabling resource rotation based on external conditions such as a rotating timestamp. Changing this forces a new resource to be created.
+                    type: object
+                    x-kubernetes-map-type: granular
                   username:
                     description: (String)
                     type: string
@@ -294,6 +302,14 @@ spec:
                       type: string
                     type: array
                     x-kubernetes-list-type: set
+                  rotateWhenChanged:
+                    additionalProperties:
+                      type: string
+                    description: |-
+                      (Map of String) A map of arbitrary key/value pairs that will force recreation of the resource when they change, enabling resource rotation based on external conditions such as a rotating timestamp. Changing this forces a new resource to be created.
+                      A map of arbitrary key/value pairs that will force recreation of the resource when they change, enabling resource rotation based on external conditions such as a rotating timestamp. Changing this forces a new resource to be created.
+                    type: object
+                    x-kubernetes-map-type: granular
                   username:
                     description: (String)
                     type: string
@@ -437,6 +453,14 @@ spec:
                       type: string
                     type: array
                     x-kubernetes-list-type: set
+                  rotateWhenChanged:
+                    additionalProperties:
+                      type: string
+                    description: |-
+                      (Map of String) A map of arbitrary key/value pairs that will force recreation of the resource when they change, enabling resource rotation based on external conditions such as a rotating timestamp. Changing this forces a new resource to be created.
+                      A map of arbitrary key/value pairs that will force recreation of the resource when they change, enabling resource rotation based on external conditions such as a rotating timestamp. Changing this forces a new resource to be created.
+                    type: object
+                    x-kubernetes-map-type: granular
                   userId:
                     description: |-
                       (String) User ID.

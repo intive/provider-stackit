@@ -30,6 +30,10 @@ type InstanceInitParameters struct {
 	// STACKIT project ID to which the instance is associated.
 	ProjectID *string `json:"projectId,omitempty" tf:"project_id,omitempty"`
 
+	// (String) The resource region. If not defined, the provider region is used.
+	// The resource region. If not defined, the provider region is used.
+	Region *string `json:"region,omitempty" tf:"region,omitempty"`
+
 	// (String) The service version.
 	// The service version.
 	Version *string `json:"version,omitempty" tf:"version,omitempty"`
@@ -49,7 +53,7 @@ type InstanceObservation struct {
 	// (String)
 	DashboardURL *string `json:"dashboardUrl,omitempty" tf:"dashboard_url,omitempty"`
 
-	// It is structured as "project_id,instance_id".
+	// It is structured as "project_id,region,instance_id".
 	ID *string `json:"id,omitempty" tf:"id,omitempty"`
 
 	// (String)
@@ -78,6 +82,10 @@ type InstanceObservation struct {
 	// STACKIT project ID to which the instance is associated.
 	ProjectID *string `json:"projectId,omitempty" tf:"project_id,omitempty"`
 
+	// (String) The resource region. If not defined, the provider region is used.
+	// The resource region. If not defined, the provider region is used.
+	Region *string `json:"region,omitempty" tf:"region,omitempty"`
+
 	// (String) The service version.
 	// The service version.
 	Version *string `json:"version,omitempty" tf:"version,omitempty"`
@@ -103,6 +111,11 @@ type InstanceParameters struct {
 	// STACKIT project ID to which the instance is associated.
 	// +kubebuilder:validation:Optional
 	ProjectID *string `json:"projectId,omitempty" tf:"project_id,omitempty"`
+
+	// (String) The resource region. If not defined, the provider region is used.
+	// The resource region. If not defined, the provider region is used.
+	// +kubebuilder:validation:Optional
+	Region *string `json:"region,omitempty" tf:"region,omitempty"`
 
 	// (String) The service version.
 	// The service version.
@@ -432,7 +445,7 @@ type InstanceStatus struct {
 // +kubebuilder:subresource:status
 // +kubebuilder:storageversion
 
-// Instance is the Schema for the Instances API. Redis instance resource schema. Must have a region specified in the provider configuration.
+// Instance is the Schema for the Instances API. Redis instance resource schema. Must have a region specified in the provider configuration. !> The stackit_redis_instance resource is deprecated and will be removed after August 2027, use stackit_valkey_instance (Key Value Store) instead. For more information on how to migrate, see the migration guide https://docs.stackit.cloud/products/databases/key-value-store/tutorials/migrate-data-to-a-new-instance/.
 // +kubebuilder:printcolumn:name="SYNCED",type="string",JSONPath=".status.conditions[?(@.type=='Synced')].status"
 // +kubebuilder:printcolumn:name="READY",type="string",JSONPath=".status.conditions[?(@.type=='Ready')].status"
 // +kubebuilder:printcolumn:name="EXTERNAL-NAME",type="string",JSONPath=".metadata.annotations.crossplane\\.io/external-name"

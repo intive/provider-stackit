@@ -172,6 +172,11 @@ spec:
                       (String) STACKIT project ID to which the instance is associated.
                       STACKIT project ID to which the instance is associated.
                     type: string
+                  region:
+                    description: |-
+                      (String) The resource region. If not defined, the provider region is used.
+                      The resource region. If not defined, the provider region is used.
+                    type: string
                   version:
                     description: |-
                       (String) The service version.
@@ -289,6 +294,11 @@ spec:
                     description: |-
                       (String) STACKIT project ID to which the instance is associated.
                       STACKIT project ID to which the instance is associated.
+                    type: string
+                  region:
+                    description: |-
+                      (String) The resource region. If not defined, the provider region is used.
+                      The resource region. If not defined, the provider region is used.
                     type: string
                   version:
                     description: |-
@@ -417,7 +427,7 @@ spec:
                     description: (String)
                     type: string
                   id:
-                    description: It is structured as "project_id,instance_id".
+                    description: It is structured as "project_id,region,instance_id".
                     type: string
                   imageUrl:
                     description: (String)
@@ -530,6 +540,11 @@ spec:
                     description: |-
                       (String) STACKIT project ID to which the instance is associated.
                       STACKIT project ID to which the instance is associated.
+                    type: string
+                  region:
+                    description: |-
+                      (String) The resource region. If not defined, the provider region is used.
+                      The resource region. If not defined, the provider region is used.
                     type: string
                   version:
                     description: |-

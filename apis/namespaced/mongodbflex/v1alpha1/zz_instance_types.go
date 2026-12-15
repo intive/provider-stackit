@@ -269,7 +269,11 @@ type OptionsParameters struct {
 
 type StorageInitParameters struct {
 
-	// (String)
+	// (String) The storage class. You can list available storage classes using the STACKIT CLI:
+	// The storage class. You can list available storage classes using the [STACKIT CLI](https://github.com/stackitcloud/stackit-cli):
+	// ```bash
+	// stackit mongodbflex options --storages --flavor-id FLAVOR_ID
+	// ```
 	Class *string `json:"class,omitempty" tf:"class,omitempty"`
 
 	// (Number)
@@ -278,7 +282,11 @@ type StorageInitParameters struct {
 
 type StorageObservation struct {
 
-	// (String)
+	// (String) The storage class. You can list available storage classes using the STACKIT CLI:
+	// The storage class. You can list available storage classes using the [STACKIT CLI](https://github.com/stackitcloud/stackit-cli):
+	// ```bash
+	// stackit mongodbflex options --storages --flavor-id FLAVOR_ID
+	// ```
 	Class *string `json:"class,omitempty" tf:"class,omitempty"`
 
 	// (Number)
@@ -287,7 +295,11 @@ type StorageObservation struct {
 
 type StorageParameters struct {
 
-	// (String)
+	// (String) The storage class. You can list available storage classes using the STACKIT CLI:
+	// The storage class. You can list available storage classes using the [STACKIT CLI](https://github.com/stackitcloud/stackit-cli):
+	// ```bash
+	// stackit mongodbflex options --storages --flavor-id FLAVOR_ID
+	// ```
 	// +kubebuilder:validation:Optional
 	Class *string `json:"class" tf:"class,omitempty"`
 
